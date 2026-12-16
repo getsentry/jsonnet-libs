@@ -1,0 +1,38 @@
+[tool.uv.workspace]
+members = ["sentry_jsonish", "sentry_jsonnet"]
+
+[tool.uv.sources]
+sentry-jsonish = { workspace = true }
+sentry-jsonnet = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "prek==0.6.1",
+    "pytest==9.0.3",
+    "sentry-jsonish",
+    "sentry-jsonnet",
+]
+
+[tool.pytest.ini_options]
+markers = ["slow_integration"]
+addopts = "--durations=3 -vv --doctest-modules"
+testpaths = ["sentry_jsonish", "sentry_jsonnet"]
+norecursedirs = [
+    # runtime-only deps
+    "**/vendor",  # jsonnet-bundle symlinks
+    "**/venv",
+
+    # cache files
+    "**/__pycache__",
+    "**/.*",
+
+    # dirty hacks
+    "tmp*",
+    "*tmp",
+    "*bak",
+    "**/trash",
+]
+python_files = ["*.py"]
+python_classes = ["Test", "Describe"]
+python_functions = ["test_", "it_"]
+enable_assertion_pass_hook = true

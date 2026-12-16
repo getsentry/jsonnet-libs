@@ -5,14 +5,18 @@
 
 ## Setup
 
+Install [mise](https://mise.jdx.dev/), then run:
+
 ```
-brew bundle  # see Brewfile for details
-direnv allow
-make
+mise run setup
 ```
+
+`mise.toml` pins uv, and uv installs Python and the dependencies in `uv.lock`.
+The setup task also installs the Git hooks.
 
 ## Testing
 
 ```
-make test
+mise run test
+mise run lint
 ```
