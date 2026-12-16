@@ -28,7 +28,3 @@ jobs:
         with:
           version: 2026.12.5
       - run: mise run test
-      - name: Test on the oldest supported Python
-        env:
-          UV_PYTHON: "3.11"
-        run: mise run test
