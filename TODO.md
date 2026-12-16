@@ -79,7 +79,6 @@ this around my 2 pm. I can pick what you did not pick.
     - [ ] GHA "release" action -- prepares assets and creates an issue in
           github.com/getsentry/publish
     - [ ] blocked by: add all three packages to this repo
-- [ ] delete the old getsentry/private-jsonnet-libs
 
 # TODONE
 
