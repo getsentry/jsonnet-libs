@@ -38,12 +38,10 @@ repos:
     hooks:
       - id: flake8
         language_version: python3.11
-  # There is a number of typing issue to fix.
-  # Will fix separately and then re-enable
-  #- repo: https://github.com/necaris/pre-commit-pyright
-  #  rev: '1.1.53'
-  #  hooks:
-  #    - id: pyright
-  #      files: ^binding/.+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+        args: [--shell=sh, --enable=check-extra-masked-returns]
 default_language_version:
   python: python3.11

@@ -1,65 +1,30 @@
 name: CI for a python package
 on:
   workflow_call:
-    inputs:
-      subdir:
-        required: true
-        type: string
   workflow_dispatch:
-    inputs:
-      subdir:
-        required: true
-        type: string
 
-defaults:
-  run:
-    # the default default is:
-    #      bash --noprofile --norc -eo pipefail {0}
-    shell: bash --noprofile --norc -eo pipefail -ux {0}
+permissions:
+  contents: read
 
 jobs:
   lint:
-    defaults:
-      run:
-        working-directory: ${{ inputs.subdir }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v2
-        name: Checkout code
-      - name: Set up environment (mirrors .envrc)
-        run: |
-          echo "VIRTUAL_ENV=$PWD/.venv" >> "$GITHUB_ENV"
-          echo "$GITHUB_WORKSPACE/sbin" >> "$GITHUB_PATH"
-          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-python@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         with:
-          python-version: 3.11
-      - run: make env
-      - name: Run linter
-        run: |
-          pre-commit install --install-hooks
-          make lint
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.12.5
+      - run: mise run lint
   test:
-    defaults:
-      run:
-        working-directory: ${{ inputs.subdir }}
     runs-on: ubuntu-latest
-    strategy:
-      max-parallel: 3
     steps:
-      - uses: actions/checkout@v2
-        name: Checkout code
-      - name: Set up environment (mirrors .envrc)
-        run: |
-          echo "VIRTUAL_ENV=$PWD/.venv" >> "$GITHUB_ENV"
-          echo "$GITHUB_WORKSPACE/sbin" >> "$GITHUB_PATH"
-          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-python@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         with:
-          python-version: 3.11
-      - run: make env
-      # The environment is ok now. Test fail in jsonish because,
-      # well, there are no tests to run, while they fail in
-      # sentry_jsonnet because they cannot find jsonish. I am
-      # - run: make test
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.12.5
+      - run: mise run test

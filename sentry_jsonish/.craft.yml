@@ -7,7 +7,7 @@ changelog:
   policy: auto
 versioning:
   policy: manual
-preReleaseCommand: bash ../sbin/bump-version.sh
+preReleaseCommand: sh ../sbin/bump-version.sh sentry-jsonish
 releaseBranchPrefix: release-sentry-jsonish
 targets:
   - name: pypi

@@ -1,10 +1,3 @@
-- [ ] fix the tests in CI.
-
-  Specifically sentry_jsonnet tests cannot find sentry_jsonish. It was not a
-  separate lib. We did not publish successfully a version of the package yet
-  though for sentry_jsonnet to import from pypi. Other way is to make
-  sentry_jsonnet tests rely on the local unpublished sentry_jsonish.
-
 - high priority: (this week)
   - [ ] shared precommit hook (for other repos to use)
     - [ ] lint
@@ -86,7 +79,6 @@ this around my 2 pm. I can pick what you did not pick.
     - [ ] GHA "release" action -- prepares assets and creates an issue in
           github.com/getsentry/publish
     - [ ] blocked by: add all three packages to this repo
-- [ ] delete the old getsentry/private-jsonnet-libs
 
 # TODONE
 

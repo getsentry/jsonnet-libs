@@ -4,12 +4,15 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-dynamic = ["dependencies"]
 name = "sentry-jsonnet"
 version = "0.0.5"
 description = "Sentry wrapper to the go-jsonnet library"
 readme = "README.md"
 requires-python = ">=3.11"
+dependencies = [
+    "sentry-forked-jsonnet==0.20.0.post4",
+    "sentry-jsonish",
+]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
@@ -20,9 +23,6 @@ where = ["src"]
 
 [tool.setuptools]
 include-package-data = true
-
-[tool.setuptools.dynamic]
-dependencies = {file = ["requirements.in"]}
 
 [tool.setuptools.package-data]
 sentry_jsonnet = ["py.typed"]
@@ -43,31 +43,6 @@ include_trailing_comma = true
 add_imports=[
   "from __future__ import annotations",
 ]
-
-[tool.pytest.ini_options]
-minversion = "0.0.5"
-markers = ["slow_integration"]
-addopts = "--durations=3 -vv --doctest-modules"
-testpaths = ["."]
-norecursedirs = [
-    # runtime-only deps
-    "**/vendor",  # jsonnet-bundle symlinks
-    "**/venv",
-
-    # cache files
-    "**/__pycache__",
-    "**/.*",
-
-    # dirty hacks
-    "tmp*",
-    "*tmp",
-    "*bak",
-    "**/trash",
-]
-python_files = ["*.py"]
-python_classes = ["Test", "Describe"]
-python_functions = ["test_", "it_"]
-enable_assertion_pass_hook = true
 
 [tool.pyright]
 include = ["."]

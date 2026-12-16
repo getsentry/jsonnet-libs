@@ -1,0 +1,19 @@
+min_version = "2026.12.5"
+
+[settings]
+minimum_release_age = "7d"
+
+[tools]
+uv = "0.13.13"
+
+[tasks.setup]
+description = "Install the Python dependencies and the Git hooks"
+run = ["uv sync --frozen", "uv run prek install --install-hooks"]
+
+[tasks.test]
+description = "Run the tests of both packages"
+run = ["uv run pytest"]
+
+[tasks.lint]
+description = "Check the lockfile and run the hooks on every file"
+run = ["uv lock --check", "uv run prek run --all-files"]
