@@ -11,5 +11,3 @@ preReleaseCommand: sh ../sbin/bump-version.sh sentry-jsonish
 releaseBranchPrefix: release-sentry-jsonish
 targets:
   - name: pypi
-  - name: sentry-pypi
-    internalPypiRepo: getsentry/pypi
