@@ -8,7 +8,7 @@ uv = "0.13.13"
 
 [tasks.setup]
 description = "Install the Python dependencies and the Git hooks"
-run = ["uv sync --frozen", "uv run prek install --install-hooks"]
+run = ["uv sync --locked", "uv run prek install --install-hooks"]
 
 [tasks.test]
 description = "Run the tests of both packages"
